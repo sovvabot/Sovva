@@ -57,19 +57,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
       border-radius: 12px;
       background: #f9fafb;
       border: 1px solid #e5e7eb;
-      min-height: 110px;
+      min-height: 120px;
       color: #111827;
-    }
-
-    .hero-box img {
-      width: 92px;
-      height: 92px;
-      object-fit: contain;
-      border-radius: 10px;
     }
 
     h1 {
@@ -87,27 +80,13 @@
       line-height: 1.5;
     }
 
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    input[type="tel"] {
-      width: 100%;
-      padding: 11px 12px;
+    .device-badge {
+      padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #111827;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input[type="tel"]:focus {
-      border-color: #0969da;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      font-size: 13px;
+      color: #374151;
     }
 
     .err {
@@ -185,7 +164,7 @@
     .draw-wrap {
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       padding: 12px;
       border-radius: 12px;
       border: 1px solid #e5e7eb;
@@ -196,15 +175,29 @@
       display: flex;
     }
 
-    canvas {
-      width: 100%;
-      max-width: 340px;
-      height: 180px;
+    .three-pics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pic-card {
+      padding: 8px;
       border-radius: 10px;
-      border: 1px dashed #9ca3af;
+      border: 2px solid #d1d5db;
       background: #ffffff;
-      touch-action: none;
-      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    .pic-card.selected {
+      border-color: #0969da;
+      background: #eff6ff;
     }
 
     .profile-preview {
@@ -287,50 +280,77 @@
 </head>
 <body>
   <main class="card">
-    <!-- Screen 1: Phone or captcha -->
+    <!-- Screen 1: Device phone check -->
     <section id="stepPhoneScreen" class="screen active">
-      <div id="phoneHero" class="hero-box">
-        <svg viewBox="0 0 140 100" width="110" height="80" aria-hidden="true">
-          <rect x="8" y="10" width="124" height="80" rx="8" fill="none" stroke="currentColor" stroke-width="4" />
-          <path d="M24 68 C20 42, 26 24, 42 24 C50 24, 52 34, 46 44 C40 54, 34 62, 46 68" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" />
-          <circle cx="62" cy="48" r="3" fill="currentColor" />
-          <circle cx="76" cy="48" r="3" fill="currentColor" />
-          <circle cx="90" cy="48" r="3" fill="currentColor" />
-          <circle cx="104" cy="48" r="3" fill="currentColor" />
-          <circle cx="118" cy="48" r="3" fill="currentColor" />
-          <path d="M62 66 L72 76 L96 50" fill="none" stroke="#65a30d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <div class="hero-box" aria-label="Phone check illustration">
+        <svg viewBox="0 0 96 140" width="76" height="112" aria-hidden="true">
+          <defs>
+            <linearGradient id="phoneSplitBlur" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#16a34a" />
+              <stop offset="44%" stop-color="#16a34a" />
+              <stop offset="50%" stop-color="#4b8b5b" />
+              <stop offset="56%" stop-color="#111827" />
+              <stop offset="100%" stop-color="#111827" />
+            </linearGradient>
+            <filter id="midBlur" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="2.5" />
+            </filter>
+          </defs>
+          <rect x="18" y="10" width="60" height="120" rx="12" fill="none" stroke="url(#phoneSplitBlur)" stroke-width="6" />
+          <rect x="22" y="14" width="52" height="112" rx="9" fill="url(#phoneSplitBlur)" opacity="0.16" />
+          <rect x="20" y="62" width="56" height="16" fill="url(#phoneSplitBlur)" opacity="0.55" filter="url(#midBlur)" />
+          <line x1="40" y1="22" x2="56" y2="22" stroke="#16a34a" stroke-width="3" stroke-linecap="round" />
+          <circle cx="48" cy="116" r="4" fill="#111827" />
         </svg>
       </div>
 
       <h1>Confirm you are human</h1>
       <p>
-        To keep Sovva safe, we need to verify that a real human is registering, so please enter your phone number. This takes less than a minute.
+        Click "Verify" to run a quick check on your device without typing a phone number or waiting for SMS.
       </p>
 
-      <div>
-        <label for="phoneInput">Phone number (format check only, no SMS or codes)</label>
-        <input id="phoneInput" type="tel" placeholder="+7 999 123-45-67" autocomplete="tel" />
-      </div>
-
+      <div id="deviceInfoText" class="device-badge">Checking device environment...</div>
       <div id="phoneErr" class="err"></div>
       <button id="verifyPhoneBtn" type="button" class="btn-primary">Verify</button>
       <button id="openCaptchaBtn" type="button" class="btn-secondary">Take captcha</button>
     </section>
 
-    <!-- Screen 2: Draw-the-other-half captcha -->
+    <!-- Screen 2: Human/robot half-split & 3-picture check -->
     <section id="captchaScreen" class="screen">
-      <div id="captchaHero" class="hero-box">
-        <svg viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
-          <rect x="12" y="12" width="96" height="96" rx="6" fill="none" stroke="currentColor" stroke-width="4.5" />
-          <path d="M46 28 C34 38, 34 54, 46 62 C34 72, 34 86, 46 94" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
-          <line x1="58" y1="24" x2="58" y2="96" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
-          <path d="M68 24 L84 24 L84 56 L72 56 L72 90 L84 90" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      <div class="hero-box" aria-label="Human left, robot right illustration">
+        <svg viewBox="0 0 180 120" width="160" height="106" aria-hidden="true">
+          <defs>
+            <clipPath id="clipLeftHuman">
+              <rect x="0" y="0" width="90" height="120" />
+            </clipPath>
+            <clipPath id="clipRightRobot">
+              <rect x="90" y="0" width="90" height="120" />
+            </clipPath>
+          </defs>
+
+          <!-- Left half: human silhouette -->
+          <g clip-path="url(#clipLeftHuman)">
+            <circle cx="90" cy="36" r="18" fill="#111827" />
+            <path d="M56 106 C58 74, 72 60, 90 60 L90 106 Z" fill="#111827" />
+          </g>
+
+          <!-- Right half: robot silhouette/frame -->
+          <g clip-path="url(#clipRightRobot)">
+            <line x1="90" y1="10" x2="108" y2="10" stroke="#0969da" stroke-width="3" stroke-linecap="round" />
+            <circle cx="111" cy="10" r="3.5" fill="#0969da" />
+            <line x1="90" y1="10" x2="90" y2="18" stroke="#0969da" stroke-width="3" />
+            <rect x="72" y="18" width="36" height="34" rx="5" fill="#1f2937" stroke="#0969da" stroke-width="2.5" />
+            <rect x="93" y="29" width="9" height="7" rx="2" fill="#38bdf8" />
+            <path d="M90 60 C108 60, 122 74, 124 106 L90 106 Z" fill="#1f2937" stroke="#0969da" stroke-width="2" />
+          </g>
+
+          <line x1="90" y1="6" x2="90" y2="114" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4" />
         </svg>
       </div>
 
       <h1>Confirm you are human</h1>
       <p>
-        Please confirm that you are a real person. This helps protect our site from automated bots and abuse.
+        Confirm that you are a real person. This helps protect Sovva from bots and automated scripts.
       </p>
 
       <p id="captchaLoadingText" class="ok">Loading check...</p>
@@ -341,10 +361,40 @@
       </div>
 
       <div id="drawWrap" class="draw-wrap">
-        <p>The left half is shown and the right half is hidden. Draw the right half and click "Check" (at least 75% match required).</p>
-        <canvas id="drawCanvas" width="320" height="170"></canvas>
+        <p>Select the picture that shows a human (not a robot) out of the 3 pictures below:</p>
+
+        <div class="three-pics" role="group" aria-label="Choose human picture">
+          <div class="pic-card" data-choice="human" tabindex="0">
+            <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
+              <circle cx="40" cy="24" r="12" fill="#111827" />
+              <path d="M18 68 C20 46, 29 38, 40 38 C51 38, 60 46, 62 68 Z" fill="#111827" />
+            </svg>
+            <span>Picture 1</span>
+          </div>
+
+          <div class="pic-card" data-choice="bot1" tabindex="0">
+            <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
+              <line x1="40" y1="6" x2="40" y2="16" stroke="#374151" stroke-width="3" />
+              <circle cx="40" cy="6" r="3" fill="#dc2626" />
+              <rect x="22" y="16" width="36" height="28" rx="6" fill="#374151" />
+              <circle cx="33" cy="30" r="4" fill="#f87171" />
+              <circle cx="47" cy="30" r="4" fill="#f87171" />
+              <rect x="26" y="48" width="28" height="20" rx="4" fill="#4b5563" />
+            </svg>
+            <span>Picture 2</span>
+          </div>
+
+          <div class="pic-card" data-choice="bot2" tabindex="0">
+            <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
+              <polygon points="40,12 62,26 54,54 26,54 18,26" fill="none" stroke="#374151" stroke-width="3" />
+              <rect x="28" y="28" width="24" height="14" rx="3" fill="#4b5563" />
+              <line x1="33" y1="35" x2="47" y2="35" stroke="#fbbf24" stroke-width="3" />
+            </svg>
+            <span>Picture 3</span>
+          </div>
+        </div>
+
         <div id="captchaErr" class="err"></div>
-        <button id="clearDrawBtn" type="button" class="btn-secondary">Clear drawing</button>
         <button id="checkDrawBtn" type="button" class="btn-primary">Check</button>
       </div>
 
@@ -393,9 +443,6 @@
       appId: "1:71366651741:web:7d26107a41f0291f1f82b4"
     };
 
-    const PHONE_IMAGE_URL = "";
-    const CAPTCHA_IMAGE_URL = "";
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
@@ -409,16 +456,11 @@
       window.location.replace("./name.html");
     }
 
-    const phoneHero = document.getElementById("phoneHero");
-    const captchaHero = document.getElementById("captchaHero");
-    if (PHONE_IMAGE_URL) phoneHero.innerHTML = `<img src="${PHONE_IMAGE_URL}" alt="Verification" />`;
-    if (CAPTCHA_IMAGE_URL) captchaHero.innerHTML = `<img src="${CAPTCHA_IMAGE_URL}" alt="Captcha" />`;
-
     const stepPhoneScreen = document.getElementById("stepPhoneScreen");
     const captchaScreen = document.getElementById("captchaScreen");
     const confirmDataScreen = document.getElementById("confirmDataScreen");
 
-    const phoneInput = document.getElementById("phoneInput");
+    const deviceInfoText = document.getElementById("deviceInfoText");
     const phoneErr = document.getElementById("phoneErr");
     const verifyPhoneBtn = document.getElementById("verifyPhoneBtn");
     const openCaptchaBtn = document.getElementById("openCaptchaBtn");
@@ -427,10 +469,8 @@
     const captchaCheckBox = document.getElementById("captchaCheckBox");
     const captchaSq = document.getElementById("captchaSq");
     const drawWrap = document.getElementById("drawWrap");
-    const drawCanvas = document.getElementById("drawCanvas");
-    const ctx = drawCanvas.getContext("2d");
+    const picCards = Array.from(document.querySelectorAll(".pic-card"));
     const captchaErr = document.getElementById("captchaErr");
-    const clearDrawBtn = document.getElementById("clearDrawBtn");
     const checkDrawBtn = document.getElementById("checkDrawBtn");
     const backFromCaptchaBtn = document.getElementById("backFromCaptchaBtn");
 
@@ -439,6 +479,8 @@
     const previewEmail = document.getElementById("previewEmail");
     const saveErr = document.getElementById("saveErr");
     const continueToSovvaBtn = document.getElementById("continueToSovvaBtn");
+
+    let selectedPic = null;
 
     function showScreen(target) {
       [stepPhoneScreen, captchaScreen, confirmDataScreen].forEach((el) => el.classList.remove("active"));
@@ -465,105 +507,28 @@
         return;
       }
       currentUser = auth.currentUser;
+      const lang = navigator.language || "device";
+      const platform = navigator.platform || "mobile/web";
+      deviceInfoText.textContent = `Device check ready (${platform}, ${lang})`;
     })();
 
     verifyPhoneBtn.addEventListener("click", () => {
-      const raw = phoneInput.value.trim();
-      const digits = raw.replace(/\D/g, "");
-      if (digits.length < 7 || digits.length > 15) {
-        phoneErr.textContent = "Enter a valid phone number (7 to 15 digits).";
-        return;
-      }
       phoneErr.textContent = "";
-      draft.verifiedBy = "phone";
-      draft.phone = raw;
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-      showConfirmDataScreen();
-    });
+      verifyPhoneBtn.disabled = true;
+      deviceInfoText.textContent = "Verifying phone/device check on this device...";
 
-    let targetRightMask = null;
-    let drawing = false;
+      setTimeout(() => {
+        const deviceFingerprint = btoa(
+          unescape(encodeURIComponent(`${navigator.userAgent}|${navigator.language}|${screen.width}x${screen.height}`))
+        ).slice(0, 24);
 
-    function buildTargetRightMask() {
-      const off = document.createElement("canvas");
-      off.width = drawCanvas.width;
-      off.height = drawCanvas.height;
-      const octx = off.getContext("2d");
-      octx.strokeStyle = "#000000";
-      octx.lineWidth = 10;
-      octx.lineCap = "round";
-
-      octx.beginPath();
-      octx.moveTo(160, 32);
-      octx.bezierCurveTo(215, 22, 250, 58, 232, 96);
-      octx.quadraticCurveTo(205, 130, 160, 146);
-      octx.stroke();
-
-      const data = octx.getImageData(160, 0, off.width - 160, off.height).data;
-      const mask = new Uint8Array((off.width - 160) * off.height);
-      for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-        if (data[i + 3] > 100) mask[p] = 1;
-      }
-      return mask;
-    }
-
-    function resetDrawCanvas() {
-      ctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-
-      ctx.save();
-      ctx.strokeStyle = "#9ca3af";
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath();
-      ctx.moveTo(160, 12);
-      ctx.lineTo(160, drawCanvas.height - 12);
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.save();
-      ctx.strokeStyle = "#0969da";
-      ctx.lineWidth = 6;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(160, 32);
-      ctx.bezierCurveTo(105, 22, 70, 58, 88, 96);
-      ctx.quadraticCurveTo(115, 130, 160, 146);
-      ctx.stroke();
-      ctx.restore();
-
-      targetRightMask = buildTargetRightMask();
-    }
-
-    function getCanvasPoint(e) {
-      const rect = drawCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const scaleX = drawCanvas.width / rect.width;
-      const scaleY = drawCanvas.height / rect.height;
-      return {
-        x: (clientX - rect.left) * scaleX,
-        y: (clientY - rect.top) * scaleY
-      };
-    }
-
-    drawCanvas.addEventListener("pointerdown", (e) => {
-      drawing = true;
-      const pt = getCanvasPoint(e);
-      ctx.strokeStyle = "#16a34a";
-      ctx.lineWidth = 6;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(pt.x, pt.y);
-    });
-
-    drawCanvas.addEventListener("pointermove", (e) => {
-      if (!drawing) return;
-      const pt = getCanvasPoint(e);
-      ctx.lineTo(pt.x, pt.y);
-      ctx.stroke();
-    });
-
-    window.addEventListener("pointerup", () => {
-      drawing = false;
+        draft.verifiedBy = "device_check";
+        draft.deviceCheckToken = deviceFingerprint;
+        draft.phone = "";
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        verifyPhoneBtn.disabled = false;
+        showConfirmDataScreen();
+      }, 450);
     });
 
     openCaptchaBtn.addEventListener("click", () => {
@@ -572,87 +537,41 @@
       drawWrap.classList.remove("active");
       captchaSq.textContent = "";
       captchaErr.textContent = "";
+      selectedPic = null;
+      picCards.forEach((c) => c.classList.remove("selected"));
       captchaLoadingText.textContent = "Loading check...";
       setTimeout(() => {
         captchaLoadingText.textContent = "Check ready:";
         captchaCheckBox.classList.add("active");
-      }, 900);
+      }, 700);
     });
 
     captchaCheckBox.addEventListener("click", () => {
       captchaSq.textContent = "✓";
-      resetDrawCanvas();
       drawWrap.classList.add("active");
     });
 
-    clearDrawBtn.addEventListener("click", () => {
-      captchaErr.textContent = "";
-      resetDrawCanvas();
+    picCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        picCards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedPic = card.dataset.choice;
+        captchaErr.textContent = "";
+      });
     });
 
     checkDrawBtn.addEventListener("click", () => {
-      if (!targetRightMask) return;
-      const w = drawCanvas.width - 160;
-      const h = drawCanvas.height;
-      const img = ctx.getImageData(160, 0, w, h).data;
-
-      let targetCount = 0;
-      let hitCount = 0;
-      let extraCount = 0;
-
-      const userPixels = new Uint8Array(w * h);
-      for (let i = 0, p = 0; i < img.length; i += 4, p++) {
-        if (img[i + 3] > 100 && img[i + 1] > 120 && img[i] < 100) {
-          userPixels[p] = 1;
-        }
+      if (!selectedPic) {
+        captchaErr.textContent = "Select one of the 3 pictures first.";
+        return;
       }
-
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const idx = y * w + x;
-          if (targetRightMask[idx]) {
-            targetCount++;
-            let nearUser = false;
-            for (let dy = -10; dy <= 10 && !nearUser; dy++) {
-              for (let dx = -10; dx <= 10; dx++) {
-                const nx = x + dx;
-                const ny = y + dy;
-                if (nx >= 0 && nx < w && ny >= 0 && ny < h && userPixels[ny * w + nx]) {
-                  nearUser = true;
-                  break;
-                }
-              }
-            }
-            if (nearUser) hitCount++;
-          } else if (userPixels[idx]) {
-            let nearTarget = false;
-            for (let dy = -14; dy <= 14 && !nearTarget; dy++) {
-              for (let dx = -14; dx <= 14; dx++) {
-                const nx = x + dx;
-                const ny = y + dy;
-                if (nx >= 0 && nx < w && ny >= 0 && ny < h && targetRightMask[ny * w + nx]) {
-                  nearTarget = true;
-                  break;
-                }
-              }
-            }
-            if (!nearTarget) extraCount++;
-          }
-        }
-      }
-
-      const rawMatch = targetCount ? (hitCount / targetCount) * 100 : 0;
-      const penalty = targetCount ? Math.min(35, (extraCount / targetCount) * 30) : 0;
-      const score = Math.max(0, rawMatch - penalty);
-
-      if (score >= 75) {
+      if (selectedPic === "human") {
         captchaErr.textContent = "";
-        draft.verifiedBy = "captcha";
-        draft.captchaScore = Math.round(score);
+        draft.verifiedBy = "captcha_3pics";
         sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
         showConfirmDataScreen();
       } else {
-        captchaErr.textContent = `Match ${Math.round(score)}%. At least 75% is required — draw the right half more accurately.`;
+        captchaErr.textContent = "That picture shows a robot/device. Choose the human picture.";
       }
     });
 
@@ -660,7 +579,7 @@
       showScreen(stepPhoneScreen);
     });
 
-        continueToSovvaBtn.addEventListener("click", async () => {
+    continueToSovvaBtn.addEventListener("click", async () => {
       if (!currentUser) {
         window.location.replace("./index.html");
         return;
@@ -683,7 +602,9 @@
           birthDate: draft.birthDate || "",
           gender: draft.gender || "none",
           passwordHash: draft.passwordHash || "",
+          passwordSkipped: Boolean(draft.passwordSkipped),
           phone: draft.phone || "",
+          deviceCheckToken: draft.deviceCheckToken || "",
           humanVerifiedBy: draft.verifiedBy || "manual",
           registrationCompleted: true,
           activeSessionId: sessionId,
@@ -696,7 +617,7 @@
           await runTransaction(ref(db, "meta/usersCount"), (curr) => Number(curr || 0) + 1);
         }
 
-        sessionStorage.removeItem(DRAFT_KEY);
+                sessionStorage.removeItem(DRAFT_KEY);
         window.location.replace("./sovva.html");
       } catch (e) {
         saveErr.textContent = e?.message || "Failed to save profile.";
