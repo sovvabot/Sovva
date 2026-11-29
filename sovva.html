@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sovva — Feed & Account</title>
+  <title>Sovva — Profile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,6 +17,9 @@
       --muted: #8b95a7;
       --accent: #6366f1;
       --accent-hover: #4f46e5;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --ok: #22c55e;
     }
 
     * {
@@ -39,7 +42,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 20px;
-      background: rgba(19, 23, 32, 0.88);
+      background: rgba(19, 23, 32, 0.9);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -60,25 +63,10 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    .top-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-    }
-
-    .top-link:hover {
-      color: var(--text);
-    }
-
     .container {
-      max-width: 680px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 24px 18px 48px;
+      padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -92,55 +80,124 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #a5b4fc;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 22px;
+    .avatar-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #c7d2fe;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-upload-btn {
+      margin-top: 8px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #a5b4fc;
+      cursor: pointer;
+    }
+
+    .profile-meta h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
       font-weight: 700;
     }
 
-    h2 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
+    .profile-meta .email {
+      font-size: 13px;
       color: var(--muted);
+      word-break: break-all;
     }
 
-    .actions {
+    .meta-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 8px;
     }
 
-    .btn {
-      height: 40px;
-      padding: 0 16px;
-      border-radius: 11px;
+    .tag {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .row-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -160,14 +217,37 @@
       background: var(--accent-hover);
     }
 
-    .log-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .status {
+      min-height: 18px;
+      margin-top: 10px;
       font-size: 13px;
-      color: #cbd5e1;
+      color: var(--muted);
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.err {
+      color: var(--danger);
     }
   </style>
 </head>
@@ -177,55 +257,293 @@
       <span class="brand-dot"></span>
       <span>Sovva</span>
     </div>
-    <a href="humantesting.html" class="top-link">Run captcha again</a>
+    <button type="button" class="btn" id="logoutBtn">Log out</button>
   </header>
 
   <main class="container">
     <section class="card">
-      <span class="badge">Sovva • Home</span>
-      <h1>Welcome to Sovva</h1>
-      <p>You passed the "I am human" check and entered your account space.</p>
+      <div class="profile-head">
+        <div>
+          <div class="avatar" id="avatarBox">S</div>
+          <label class="avatar-upload-btn" for="avatarInput">Change avatar</label>
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+        </div>
 
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="testAlertBtn">Show login warning</button>
-        <button type="button" class="btn" id="resetAlertBtn">Reset session flag</button>
+        <div class="profile-meta">
+          <h1 id="displayName">User</h1>
+          <div class="email" id="displayEmail">no-email@sovva.local</div>
+          <div class="meta-tags" id="metaTags"></div>
+        </div>
       </div>
 
-      <div class="log-box" id="sessionStatus">Session status: active</div>
+      <div class="field">
+        <label for="nicknameInput">Nickname</label>
+        <input type="text" id="nicknameInput" class="input" placeholder="Enter nickname" />
+      </div>
+
+      <div class="field">
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" class="input" placeholder="name@example.com" />
+      </div>
+
+      <div class="row-btns">
+        <button type="button" class="btn btn-primary" id="saveProfileBtn">Save profile</button>
+      </div>
+      <div class="status" id="profileStatus"></div>
     </section>
 
     <section class="card">
-      <h2>Activity Feed</h2>
-      <p>Posts and updates from your Sovva prototype will appear here.</p>
+      <h2 class="section-title">Password</h2>
+      <div class="field">
+        <label for="passwordInput">Set / change password</label>
+        <input type="password" id="passwordInput" class="input" placeholder="Enter new password" />
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-primary" id="savePasswordBtn">Save password</button>
+      </div>
+      <div class="status" id="passwordStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Account actions</h2>
+      <div class="row-btns">
+        <button type="button" class="btn" id="logoutBtnBottom">Log out</button>
+        <button type="button" class="btn btn-danger" id="deleteAccountBtn">Delete account</button>
+      </div>
+      <div class="status" id="accountStatus"></div>
     </section>
   </main>
 
   <script src="entrancewarning.js"></script>
   <script>
-    const testAlertBtn = document.getElementById("testAlertBtn");
-    const resetAlertBtn = document.getElementById("resetAlertBtn");
-    const sessionStatus = document.getElementById("sessionStatus");
+    const avatarBox = document.getElementById("avatarBox");
+    const avatarInput = document.getElementById("avatarInput");
+    const displayName = document.getElementById("displayName");
+    const displayEmail = document.getElementById("displayEmail");
+    const metaTags = document.getElementById("metaTags");
+    const nicknameInput = document.getElementById("nicknameInput");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
+    const savePasswordBtn = document.getElementById("savePasswordBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const logoutBtnBottom = document.getElementById("logoutBtnBottom");
+    const deleteAccountBtn = document.getElementById("deleteAccountBtn");
+    const profileStatus = document.getElementById("profileStatus");
+    const passwordStatus = document.getElementById("passwordStatus");
+    const accountStatus = document.getElementById("accountStatus");
 
-    testAlertBtn.addEventListener("click", () => {
+    function readStore(key) {
       try {
-        localStorage.removeItem("sovva_entrance_dismissed");
-      } catch (_) {}
-      if (window.SovvaEntranceWarning) {
-        window.SovvaEntranceWarning.trigger(Date.now());
+        return localStorage.getItem(key) || sessionStorage.getItem(key) || "";
+      } catch (_) {
+        return "";
       }
-    });
+    }
 
-    resetAlertBtn.addEventListener("click", () => {
+    function writeStore(key, val) {
       try {
-        localStorage.removeItem("sovva_entrance_dismissed");
-        localStorage.removeItem("sovva_entrance_alert");
-        localStorage.removeItem("sovva_captcha_verified");
+        localStorage.setItem(key, val);
       } catch (_) {}
-      sessionStatus.textContent = "Session status: flags reset. The warning will appear again after passing humantesting.html.";
+    }
+
+    function parseJsonSafe(raw) {
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function loadChainData() {
+      const params = new URLSearchParams(window.location.search);
+      const googleObj =
+        parseJsonSafe(readStore("google_user")) ||
+        parseJsonSafe(readStore("sovva_google_user")) ||
+        parseJsonSafe(readStore("user_google")) ||
+        {};
+      const chainObj =
+        parseJsonSafe(readStore("sovva_chain_data")) ||
+        parseJsonSafe(readStore("sovva_registration")) ||
+        {};
+
+      const nickname =
+        params.get("nickname") ||
+        params.get("name") ||
+        readStore("sovva_nickname") ||
+        readStore("nickname") ||
+        readStore("name") ||
+        chainObj.nickname ||
+        chainObj.name ||
+        googleObj.name ||
+        googleObj.given_name ||
+        "User";
+
+      const email =
+        params.get("email") ||
+        readStore("sovva_email") ||
+        readStore("email") ||
+        chainObj.email ||
+        googleObj.email ||
+        "no-email@sovva.local";
+
+      const avatar =
+        params.get("avatar") ||
+        params.get("picture") ||
+        readStore("sovva_avatar") ||
+        readStore("avatar") ||
+        chainObj.avatar ||
+        googleObj.picture ||
+        "";
+
+      const gender =
+        params.get("gender") ||
+        readStore("sovva_gender") ||
+        readStore("gender") ||
+        chainObj.gender ||
+        "";
+
+      const birth =
+        params.get("birth") ||
+        params.get("dob") ||
+        readStore("sovva_birth") ||
+        readStore("birth") ||
+        chainObj.birth ||
+        "";
+
+      const password =
+        readStore("sovva_password") ||
+        readStore("password") ||
+        chainObj.password ||
+        "";
+
+      return { nickname, email, avatar, gender, birth, password };
+    }
+
+    function renderAvatar(name, avatarUrl) {
+      if (avatarUrl) {
+        avatarBox.innerHTML = `<img src="${avatarUrl}" alt="Avatar" />`;
+      } else {
+        const letter = (name || "S").trim().charAt(0).toUpperCase() || "S";
+        avatarBox.textContent = letter;
+      }
+    }
+
+    function renderProfile(data) {
+      displayName.textContent = data.nickname || "User";
+      displayEmail.textContent = data.email || "no-email@sovva.local";
+      nicknameInput.value = data.nickname || "";
+      emailInput.value = data.email === "no-email@sovva.local" ? "" : data.email;
+      if (data.password) {
+        passwordInput.value = data.password;
+      }
+      renderAvatar(data.nickname, data.avatar);
+
+      metaTags.innerHTML = "";
+      if (data.gender) {
+        const t = document.createElement("span");
+        t.className = "tag";
+        t.textContent = `Gender: ${data.gender}`;
+        metaTags.appendChild(t);
+      }
+      if (data.birth) {
+        const t = document.createElement("span");
+        t.className = "tag";
+        t.textContent = `Birth: ${data.birth}`;
+        metaTags.appendChild(t);
+      }
+      const pwTag = document.createElement("span");
+      pwTag.className = "tag";
+      pwTag.textContent = data.password ? "Password: set" : "Password: not set";
+      metaTags.appendChild(pwTag);
+    }
+
+    let currentProfile = loadChainData();
+    renderProfile(currentProfile);
+
+    avatarInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        currentProfile.avatar = result;
+        writeStore("sovva_avatar", result);
+        renderAvatar(currentProfile.nickname, currentProfile.avatar);
+        profileStatus.textContent = "Avatar updated.";
+        profileStatus.className = "status ok";
+      };
+      reader.readAsDataURL(file);
     });
 
-    window.addEventListener("sovva:session-terminated", () => {
-      sessionStatus.textContent = "Session status: suspicious session ended by user.";
+    saveProfileBtn.addEventListener("click", () => {
+      const newNick = nicknameInput.value.trim() || "User";
+      const newEmail = emailInput.value.trim() || "no-email@sovva.local";
+      currentProfile.nickname = newNick;
+      currentProfile.email = newEmail;
+
+      writeStore("sovva_nickname", newNick);
+      writeStore("nickname", newNick);
+      writeStore("sovva_email", newEmail);
+      writeStore("email", newEmail);
+
+      renderProfile(currentProfile);
+      profileStatus.textContent = "Profile saved.";
+      profileStatus.className = "status ok";
+    });
+
+    savePasswordBtn.addEventListener("click", () => {
+      const pw = passwordInput.value;
+      if (!pw) {
+        passwordStatus.textContent = "Enter a password first.";
+        passwordStatus.className = "status err";
+        return;
+      }
+      currentProfile.password = pw;
+      writeStore("sovva_password", pw);
+      writeStore("password", pw);
+      renderProfile(currentProfile);
+      passwordStatus.textContent = "Password saved.";
+      passwordStatus.className = "status ok";
+    });
+
+    function handleLogout() {
+      try {
+        localStorage.removeItem("sovva_captcha_verified");
+        localStorage.removeItem("sovva_entrance_alert");
+        localStorage.removeItem("sovva_entrance_dismissed");
+      } catch (_) {}
+      window.location.href = "index.html";
+    }
+
+    logoutBtn.addEventListener("click", handleLogout);
+    logoutBtnBottom.addEventListener("click", handleLogout);
+
+    deleteAccountBtn.addEventListener("click", () => {
+      if (!confirm("Delete account data?")) return;
+      const keysToClear = [
+        "sovva_nickname", "nickname", "name",
+        "sovva_email", "email",
+        "sovva_avatar", "avatar",
+        "sovva_gender", "gender",
+        "sovva_birth", "birth",
+        "sovva_password", "password",
+        "sovva_chain_data", "sovva_registration",
+        "google_user", "sovva_google_user", "user_google",
+        "sovva_captcha_verified", "sovva_entrance_alert", "sovva_entrance_dismissed"
+      ];
+      for (const k of keysToClear) {
+        try {
+          localStorage.removeItem(k);
+          sessionStorage.removeItem(k);
+        } catch (_) {}
+      }
+      accountStatus.textContent = "Account deleted.";
+      accountStatus.className = "status ok";
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 400);
     });
   </script>
 </body>
