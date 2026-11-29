@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Проверка капчи — Sovva</title>
+  <title>I Am Human — Sovva</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -62,7 +62,7 @@
 
     h1 {
       margin: 0 0 6px;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
     }
 
@@ -151,6 +151,11 @@
       background: var(--accent-hover);
     }
 
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+
     .status {
       min-height: 20px;
       margin-top: 12px;
@@ -172,14 +177,14 @@
 </head>
 <body>
   <main class="card">
-    <span class="badge">Sovva • Проверка</span>
-    <h1>Подтвердите, что вы человек</h1>
-    <p class="desc">Введите символы с картинки, чтобы продолжить регистрацию.</p>
+    <span class="badge">Sovva • Verification</span>
+    <h1>I am human</h1>
+    <p class="desc">Enter the characters shown in the image to continue to Sovva.</p>
 
     <form id="captchaForm" autocomplete="off">
       <div class="captcha-box">
-        <canvas id="captchaCanvas" width="210" height="58" aria-label="Капча"></canvas>
-        <button type="button" class="refresh-btn" id="refreshBtn" title="Обновить капчу">↻</button>
+        <canvas id="captchaCanvas" width="210" height="58" aria-label="Captcha"></canvas>
+        <button type="button" class="refresh-btn" id="refreshBtn" title="Refresh captcha">↻</button>
       </div>
 
       <input
@@ -187,11 +192,11 @@
         id="captchaInput"
         class="input"
         maxlength="6"
-        placeholder="КОД"
+        placeholder="CODE"
         required
       />
 
-      <button type="submit" class="submit-btn">Подтвердить</button>
+      <button type="submit" class="submit-btn" id="submitBtn">Verify</button>
     </form>
 
     <div class="status" id="statusText"></div>
@@ -200,12 +205,14 @@
   <script>
     const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     const LENGTH = 5;
+    const TARGET_PAGE = "sovva.html";
 
     const canvas = document.getElementById("captchaCanvas");
     const ctx = canvas.getContext("2d");
     const input = document.getElementById("captchaInput");
     const form = document.getElementById("captchaForm");
     const refreshBtn = document.getElementById("refreshBtn");
+    const submitBtn = document.getElementById("submitBtn");
     const statusText = document.getElementById("statusText");
 
     let currentCode = "";
@@ -227,22 +234,11 @@
       ctx.fillStyle = "#0d1017";
       ctx.fillRect(0, 0, w, h);
 
-      // Лёгкий шум из линий и точек
       for (let i = 0; i < 6; i++) {
-        ctx.strokeStyle = `rgba(129, 140, 248, ${0.14 + Math.random() * 0.2})`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(Math.random() * w, Math.random() * h);
-        ctx.lineTo(Math.random() * w, Math.random() * h);
-        ctx.stroke();
-      }
-
-      for (let i = 0; i < 35; i++) {
-        ctx.fillStyle = `rgba(148, 163, 184, ${0.15 + Math.random() * 0.25})`;
+        ctx.strokeStyle = `rgba(129, 140, 248, ${0.14 + Math.random() * 0.2})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(Math.random() * w, Math.random() * h); ctx.lineTo(Math.random() * w, Math.random() * h); ctx.stroke(); }  for (let i = 0; i < 35; i++) { ctx.fillStyle = `rgba(148, 163, 184, ${0.15 + Math.random() * 0.25})`;
         ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
       }
 
-      // Символы капчи
       const step = w / (currentCode.length + 1);
       for (let i = 0; i < currentCode.length; i++) {
         const ch = currentCode[i];
@@ -272,14 +268,23 @@
       const userValue = input.value.trim().toUpperCase();
 
       if (userValue === currentCode) {
+        submitBtn.disabled = true;
+        refreshBtn.disabled = true;
+
+        const now = Date.now();
         const payload = {
           type: "SOVVA_CAPTCHA_PASSED",
           verified: true,
-          timestamp: Date.now()
+          timestamp: now
         };
 
         try {
           localStorage.setItem("sovva_captcha_verified", "true");
+          localStorage.removeItem("sovva_entrance_dismissed");
+          localStorage.setItem("sovva_entrance_alert", JSON.stringify({
+            pending: true,
+            timestamp: now
+          }));
         } catch (_) {}
 
         window.dispatchEvent(new CustomEvent("sovva:captcha-passed", { detail: payload }));
@@ -287,9 +292,12 @@
           window.parent.postMessage(payload, "*");
         }
 
-        setStatus("Проверка пройдена!", "ok");
+        setStatus("Verification passed! Redirecting to Sovva...", "ok");
+        setTimeout(() => {
+          window.location.href = TARGET_PAGE;
+        }, 450);
       } else {
-        setStatus("Неверный код. Попробуйте ещё раз.", "err");
+        setStatus("Invalid code. Please try again.", "err");
         input.value = "";
         drawCaptcha();
         input.focus();
