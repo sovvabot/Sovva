@@ -184,18 +184,18 @@
 
   function formatRelativeTime(timestamp) {
     const diffSec = Math.max(0, Math.floor((Date.now() - Number(timestamp || Date.now())) / 1000));
-    if (diffSec < 45) return "только что";
+    if (diffSec < 45) return "just now";
     const diffMin = Math.floor(diffSec / 60);
-    if (diffMin < 60) return `${diffMin} мин назад`;
+    if (diffMin < 60) return `${diffMin} min ago`;
     const diffHours = Math.floor(diffMin / 60);
-    if (diffHours < 24) return `${diffHours} ч назад`;
+    if (diffHours < 24) return `${diffHours} hr ago`;
     const diffDays = Math.floor(diffHours / 24);
-    return `${diffDays} дн назад`;
+    return `${diffDays} d ago`;
   }
 
   async function detectDeviceInfo() {
     const ua = navigator.userAgent || "";
-    let os = "Другая ОС";
+    let os = "Other OS";
     let model = "";
 
     if (/android/i.test(ua)) {
@@ -231,7 +231,7 @@
     }
 
     if (!model) {
-      model = "модель не определена";
+      model = "unknown model";
     }
 
     return `${os}(${model})`;
@@ -246,7 +246,7 @@
           const regionParts = [data.city, data.region, data.country].filter(Boolean);
           return {
             ip: data.ip,
-            region: regionParts.length ? regionParts.join(", ") : "Регион не определён"
+            region: regionParts.length ? regionParts.join(", ") : "Region unknown"
           };
         }
       }
@@ -260,15 +260,15 @@
           const regionParts = [data2.city, data2.region, data2.country_name].filter(Boolean);
           return {
             ip: data2.ip,
-            region: regionParts.length ? regionParts.join(", ") : "Регион не определён"
+            region: regionParts.length ? regionParts.join(", ") : "Region unknown"
           };
         }
       }
     } catch (_) {}
 
     return {
-      ip: "Не удалось определить",
-      region: "Регион не определён"
+      ip: "Unable to detect",
+      region: "Region unknown"
     };
   }
 
@@ -291,11 +291,11 @@
 
     backdrop.innerHTML = `
       <div class="sovva-ew-modal">
-        <span class="sovva-ew-badge is-ok">Sovva • Безопасность</span>
-        <h2 class="sovva-ew-title">Сенас успешно завершен</h2>
-        <p class="sovva-ew-text">Для вашей ебзопасности аккаунт советум сменить/поставить пароль</p>
+        <span class="sovva-ew-badge is-ok">Sovva • Security</span>
+        <h2 class="sovva-ew-title">Session successfully ended</h2>
+        <p class="sovva-ew-text">For your account security, we recommend changing or setting a password.</p>
         <div class="sovva-ew-actions">
-          <button type="button" class="sovva-ew-btn sovva-ew-btn-primary" id="sovvaEwOkBtn">ОК</button>
+          <button type="button" class="sovva-ew-btn sovva-ew-btn-primary" id="sovvaEwOkBtn">OK</button>
         </div>
       </div>
     `;
@@ -330,17 +330,17 @@
 
     backdrop.innerHTML = `
       <div class="sovva-ew-modal">
-        <span class="sovva-ew-badge">Sovva • Вход в аккаунт</span>
-        <h2 class="sovva-ew-title" id="sovvaEwRelTitle">Был выполнен прлозрительный вход ${relTime}</h2>
+        <span class="sovva-ew-badge">Sovva • Account Sign-in</span>
+        <h2 class="sovva-ew-title" id="sovvaEwRelTitle">A suspicious login occurred ${relTime}</h2>
         <ul class="sovva-ew-list">
           <li>${deviceLabel}</li>
-          <li>IP:${netInfo.ip}<span class="sovva-ew-note">(Из-за VPN данные могут быть неточным</span></li>
-          <li>Регион:${netInfo.region}</li>
+          <li>IP:${netInfo.ip}<span class="sovva-ew-note"> (Data may be inaccurate due to VPN)</span></li>
+          <li>Region:${netInfo.region}</li>
         </ul>
-        <p class="sovva-ew-text">Если это были не вы, немедленно завершите сеанс</p>
+        <p class="sovva-ew-text">If this wasn't you, end the session immediately.</p>
         <div class="sovva-ew-actions">
-          <button type="button" class="sovva-ew-btn sovva-ew-btn-danger" id="sovvaEwEndBtn">Завершить сеанс</button>
-          <button type="button" class="sovva-ew-btn sovva-ew-btn-secondary" id="sovvaEwKeepBtn">Это был я</button>
+          <button type="button" class="sovva-ew-btn sovva-ew-btn-danger" id="sovvaEwEndBtn">End session</button>
+          <button type="button" class="sovva-ew-btn sovva-ew-btn-secondary" id="sovvaEwKeepBtn">It was me</button>
         </div>
       </div>
     `;
@@ -354,7 +354,7 @@
         clearInterval(timer);
         return;
       }
-      titleEl.textContent = `Был выполнен прлозрительный вход ${formatRelativeTime(loginTimestamp)}`;
+      titleEl.textContent = `A suspicious login occurred ${formatRelativeTime(loginTimestamp)}`;
     }, 15000);
 
     backdrop.querySelector("#sovvaEwEndBtn").addEventListener("click", () => {
@@ -412,7 +412,6 @@
     }
   }
 
-  // Публичный метод на случай ручного вызова из sovva.html
   window.SovvaEntranceWarning = {
     trigger: (timestamp) => showEntranceWarning(timestamp || Date.now()),
     showEnded: () => showSessionEndedModal()
@@ -424,4 +423,3 @@
     checkPendingEntranceAlert();
   }
 })();
-        
