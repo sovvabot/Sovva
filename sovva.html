@@ -3,820 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-  <title>Sovva — Профиль</title>
+  <title>Sovva — Feed & Account</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #57606a;
-      --border: #d0d7de;
-      --input-bg: #ffffff;
-      --btn-bg: #111827;
-      --btn-text: #ffffff;
-      --accent: #374151;
-      --ok: #1a7f37;
-      --warn: #9a6700;
-      --danger: #cf222e;
-      --warn-bg: rgba(154, 103, 0, 0.1);
-      --danger-bg: rgba(207, 34, 46, 0.1);
-      --sheet-bg: #ffffff;
-      --backdrop: rgba(0, 0, 0, 0.45);
-      --badge-bg: #eef2f6;
+      --bg: #0b0d12;
+      --card: #131720;
+      --card-2: #191f2b;
+      --border: #252c3d;
+      --text: #f1f5f9;
+      --muted: #8b95a7;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --card: #161b22;
-        --text: #f0f6fc;
-        --muted: #8b949e;
-        --border: #30363d;
-        --input-bg: #0d1117;
-        --btn-bg: #f0f6fc;
-        --btn-text: #0d1117;
-        --accent: #c9d1d9;
-        --ok: #3fb950;
-        --warn: #d29922;
-        --danger: #f85149;
-        --warn-bg: rgba(210, 153, 34, 0.14);
-        --danger-bg: rgba(248, 81, 73, 0.14);
-        --sheet-bg: #161b22;
-        --backdrop: rgba(0, 0, 0, 0.65);
-        --badge-bg: #21262d;
-      }
+
+    * {
+      box-sizing: border-box;
     }
-    * { box-sizing: border-box; }
-    body, input, select, button {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
+
     body {
       margin: 0;
-      padding: 20px;
-      min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--text);
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .profile-header {
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(19, 23, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .top-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+    }
+
+    .top-link:hover {
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
-    .avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      object-fit: cover;
+
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 700;
-      flex-shrink: 0;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
-    .name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .nickname { font-size: 20px; font-weight: 700; margin: 0; }
-    .role-badge {
-      display: none;
-      padding: 2px 8px;
-      border-radius: 999px;
+
+    .badge {
+      display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      background: var(--badge-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-    .role-badge.visible {
-      display: inline-flex;
-      align-items: center;
-    }
-    .lastname { font-size: 14px; color: var(--muted); margin-top: 2px; }
 
-    .sanction-banner {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--warn);
-      background: var(--warn-bg);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .sanction-banner.visible { display: flex; }
-    .sanction-banner.danger {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-    }
-    .sanction-title {
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
       font-weight: 700;
-      font-size: 15px;
-      color: var(--warn);
-    }
-    .sanction-banner.danger .sanction-title {
-      color: var(--danger);
-    }
-    .sanction-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
     }
 
-    .section {
+    h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .actions {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-top: 16px;
     }
-    .section-title { font-size: 15px; font-weight: 600; margin: 0; }
-    .input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 14px;
-    }
+
     .btn {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      font-size: 14px;
+      background: var(--card-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .btn-primary { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
-    .btn-secondary { background: transparent; color: var(--text); }
-    .btn-action { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-    .btn-danger { background: var(--danger); color: #ffffff; border-color: var(--danger); }
-    .msg-ok { font-size: 13px; color: var(--ok); min-height: 18px; }
-    .msg-err { font-size: 13px; color: var(--danger); min-height: 18px; }
-    .hidden { display: none !important; }
 
-    /* Нижнее окно (Bottom Sheet) со свайпом вниз */
-    .sheet-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: var(--backdrop);
-      z-index: 100;
-      align-items: flex-end;
-      justify-content: center;
-      transition: background-color 0.2s ease;
+    .btn:hover {
+      background: #22293a;
     }
-    .sheet-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%;
-      max-width: 540px;
-      background: var(--sheet-bg);
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .log-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card-2);
       border: 1px solid var(--border);
-      border-bottom: none;
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      padding: 14px 20px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
-      transform: translateY(0);
-      transition: transform 0.22s ease;
-      touch-action: none;
-    }
-    .sheet.dragging {
-      transition: none;
-    }
-    .sheet-drag-zone {
-      padding: 4px 0 6px;
-      cursor: grab;
-      display: flex;
-      justify-content: center;
-    }
-    .sheet-handle {
-      width: 42px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--border);
-    }
-    .sheet-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .sheet-title.ok { color: var(--ok); }
-    .sheet-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 14px;
-    }
-    .sheet-note {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-      margin: 0;
-    }
-    .sheet-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 4px;
+      font-size: 13px;
+      color: #cbd5e1;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="profile-header">
-      <img id="avatarImg" class="avatar" src="" alt="" style="display:none;" />
-      <div id="avatarFallback" class="avatar">S</div>
-      <div>
-        <div class="name-row">
-          <h1 id="nicknameText" class="nickname">Профиль</h1>
-          <span id="roleBadge" class="role-badge"></span>
-        </div>
-        <div id="lastNameText" class="lastname"></div>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Sovva</span>
     </div>
+    <a href="humantesting.html" class="top-link">Run captcha again</a>
+  </header>
 
-    <!-- Уведомление о страйке, предупреждении или блокировке аккаунта -->
-    <div id="sanctionBanner" class="sanction-banner">
-      <div id="sanctionTitle" class="sanction-title"></div>
-      <div id="sanctionReasonText"></div>
-      <ul id="sanctionRestrictionsList" class="sanction-list"></ul>
-      <a id="appealLinkBtn" href="./appeal.html" class="btn btn-danger hidden">Подать апелляцию на разблокировку</a>
-    </div>
+  <main class="container">
+    <section class="card">
+      <span class="badge">Sovva • Home</span>
+      <h1>Welcome to Sovva</h1>
+      <p>You passed the "I am human" check and entered your account space.</p>
 
-    <div id="accountControls" class="section">
-      <h2 id="passwordSectionTitle" class="section-title">Установить или изменить пароль</h2>
-      <input id="newPasswordInput" class="input" type="password" autocomplete="new-password" placeholder="Новый пароль" />
-      <input id="confirmNewPasswordInput" class="input" type="password" autocomplete="new-password" placeholder="Повторите новый пароль" />
-      <button id="savePasswordBtn" class="btn btn-primary" type="button">Сохранить пароль</button>
-      <div id="statusOk" class="msg-ok"></div>
-      <div id="statusErr" class="msg-err"></div>
-    </div>
-
-    <div class="section">
-      <button id="logoutBtn" class="btn btn-secondary" type="button">Выйти из аккаунта</button>
-      <button id="deleteAccountBtn" class="btn btn-secondary" type="button">Удалить аккаунт</button>
-    </div>
-  </div>
-
-  <!-- Нижнее окно тревоги / завершения сеанса -->
-  <div id="securitySheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true">
-    <div id="securitySheet" class="sheet">
-      <div class="sheet-drag-zone" aria-hidden="true">
-        <div class="sheet-handle"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="testAlertBtn">Show login warning</button>
+        <button type="button" class="btn" id="resetAlertBtn">Reset session flag</button>
       </div>
 
-      <h2 id="sheetTitle" class="sheet-title">В ваш аккаунт вошло подозрительное устройство</h2>
+      <div class="log-box" id="sessionStatus">Session status: active</div>
+    </section>
 
-      <ul id="suspiciousDetailsList" class="sheet-list">
-        <li id="detailDeviceLine">Android/iOS: определение устройства...</li>
-        <li id="detailIpLine">IP: определяется...</li>
-        <li id="detailRegionLine">Регион: определяется...</li>
-      </ul>
-      <p class="sheet-note">Из-за ВПН Регион и IP адрес показывается неточно</p>
-      <p id="sheetWarningText" style="margin:0; font-size:14px; font-weight:500;">
-        Если это были не вы, немедленно завершите сеанс
-      </p>
+    <section class="card">
+      <h2>Activity Feed</h2>
+      <p>Posts and updates from your Sovva prototype will appear here.</p>
+    </section>
+  </main>
 
-      <div id="alertActions" class="sheet-actions">
-        <button id="endSuspiciousSessionBtn" class="btn btn-action" type="button">Завершить сеанс</button>
-      </div>
+  <script src="entrancewarning.js"></script>
+  <script>
+    const testAlertBtn = document.getElementById("testAlertBtn");
+    const resetAlertBtn = document.getElementById("resetAlertBtn");
+    const sessionStatus = document.getElementById("sessionStatus");
 
-      <div id="postTerminateActions" class="sheet-actions" style="display:none;">
-        <button id="passwordActionBtn" class="btn btn-primary" type="button">Поставить пароль</button>
-        <button id="okSheetBtn" class="btn btn-secondary" type="button">ОК</button>
-      </div>
-    </div>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getDatabase,
-      ref,
-      get,
-      set,
-      update,
-      remove,
-      onValue,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCzok_zQsToh-OzGUBCK4Omx8IELOU9CC4",
-      authDomain: "sovva-e2c64.firebaseapp.com",
-      databaseURL: "https://sovva-e2c64-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "sovva-e2c64",
-      storageBucket: "sovva-e2c64.firebasestorage.app",
-      messagingSenderId: "71366651741",
-      appId: "1:71366651741:web:7d26107a41f0291f1f82b4"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-
-    const OWNER_EMAIL = "dundanqwerty@gmail.com";
-    const ADMIN_EMAIL = "dundandanlimon@gmail.com";
-
-    const PART_MODELS = {
-      "25028RN03A": "Xiaomi Redmi 14C / A-series (25028RN03A)",
-      "MWF43LL/A": "iPhone 15 Pro (MWF43LL/A)",
-      "MTUX3LL/A": "iPhone 15 (MTUX3LL/A)",
-      "MQ0G3LL/A": "iPhone 14 Pro (MQ0G3LL/A)",
-      "MPVN3LL/A": "iPhone 14 (MPVN3LL/A)",
-      "MNWC3LL/A": "iPhone 13 (MNWC3LL/A)"
-    };
-
-    const avatarImg = document.getElementById("avatarImg");
-    const avatarFallback = document.getElementById("avatarFallback");
-    const nicknameText = document.getElementById("nicknameText");
-    const roleBadge = document.getElementById("roleBadge");
-    const lastNameText = document.getElementById("lastNameText");
-
-    const sanctionBanner = document.getElementById("sanctionBanner");
-    const sanctionTitle = document.getElementById("sanctionTitle");
-    const sanctionReasonText = document.getElementById("sanctionReasonText");
-    const sanctionRestrictionsList = document.getElementById("sanctionRestrictionsList");
-    const appealLinkBtn = document.getElementById("appealLinkBtn");
-    const accountControls = document.getElementById("accountControls");
-
-    const passwordSectionTitle = document.getElementById("passwordSectionTitle");
-    const newPasswordInput = document.getElementById("newPasswordInput");
-    const confirmNewPasswordInput = document.getElementById("confirmNewPasswordInput");
-    const savePasswordBtn = document.getElementById("savePasswordBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const deleteAccountBtn = document.getElementById("deleteAccountBtn");
-    const statusOk = document.getElementById("statusOk");
-    const statusErr = document.getElementById("statusErr");
-
-    const sheetBackdrop = document.getElementById("securitySheetBackdrop");
-    const sheet = document.getElementById("securitySheet");
-    const sheetTitle = document.getElementById("sheetTitle");
-    const suspiciousDetailsList = document.getElementById("suspiciousDetailsList");
-    const detailDeviceLine = document.getElementById("detailDeviceLine");
-    const detailIpLine = document.getElementById("detailIpLine");
-    const detailRegionLine = document.getElementById("detailRegionLine");
-    const sheetWarningText = document.getElementById("sheetWarningText");
-    const alertActions = document.getElementById("alertActions");
-    const postTerminateActions = document.getElementById("postTerminateActions");
-    const endSuspiciousSessionBtn = document.getElementById("endSuspiciousSessionBtn");
-    const passwordActionBtn = document.getElementById("passwordActionBtn");
-    const okSheetBtn = document.getElementById("okSheetBtn");
-
-    let currentUser = null;
-    let currentRole = "user";
-    let userHasPassword = false;
-    let foreignSessionId = null;
-    let unsubActiveSession = null;
-    let unsubSessions = null;
-    let unsubProfile = null;
-    let sessionReady = false;
-
-    const sessionId = sessionStorage.getItem("sovva_session_id") ||
-      ("sess_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36));
-    sessionStorage.setItem("sovva_session_id", sessionId);
-
-    function resolveRoleByEmail(email) {
-      const normalized = (email || "").trim().toLowerCase();
-      if (normalized === OWNER_EMAIL) return "owner";
-      if (normalized === ADMIN_EMAIL) return "admin";
-      return "user";
-    }
-
-    function renderRoleBadge(role) {
-      currentRole = role || "user";
-      if (currentRole === "owner") {
-        roleBadge.textContent = "Владелец";
-        roleBadge.classList.add("visible");
-      } else if (currentRole === "admin") {
-        roleBadge.textContent = "Админ";
-        roleBadge.classList.add("visible");
-      } else {
-        roleBadge.textContent = "";
-        roleBadge.classList.remove("visible");
-      }
-    }
-
-    function renderSanctionBanner(profile) {
-      const s = profile?.sanction || null;
-      const now = Date.now();
-      const isPermanentBan = Boolean(profile?.isBanned || s?.type === "account_ban");
-
-      if (isPermanentBan) {
-        sanctionBanner.classList.add("visible", "danger");
-        sanctionTitle.textContent = "Ваш аккаунт заблокирован навсегда";
-        sanctionReasonText.textContent = `Причина: ${s?.reason || "Нарушение правил платформы Sovva"}`;
-        sanctionRestrictionsList.innerHTML = `
-          <li>Доступ к аккаунту ограничен</li>
-          <li>Вы можете подать апелляцию — если её одобрят, аккаунт снова будет разблокирован</li>
-        `;
-        appealLinkBtn.classList.remove("hidden");
-        accountControls.classList.add("hidden");
-        return;
-      }
-
-      appealLinkBtn.classList.add("hidden");
-      accountControls.classList.remove("hidden");
-
-      if (s && s.expiresAt && s.expiresAt > now) {
-        const isSevere = s.type === "ban_notice";
-        sanctionBanner.classList.toggle("danger", isSevere);
-        sanctionBanner.classList.add("visible");
-
-        const untilStr = new Date(s.expiresAt).toLocaleString("ru-RU");
-        sanctionTitle.textContent = `${s.label || "Ограничение аккаунта"} (до ${untilStr})`;
-        sanctionReasonText.textContent = `Причина: ${s.reason || "Не указана"}`;
-
-        const items = [];
-        const r = s.restrictions || {};
-        if (s.type === "first_warning") {
-          if (r.canUploadVideo === false) {
-            items.push("Выкладывание видео заблокировано на 2 дня из-за массового запрещённого контента");
-          } else {
-            items.push("Предупреждение без ограничений функций");
-          }
-          items.push("Просмотр публикаций, комментарии и ЛС открыты");
-        } else if (s.type === "first_strike") {
-          items.push(`Выкладывание видео запрещено до конца страйка (до ${untilStr})`);
-          items.push("Комментарии заблокированы на 3 дня (читать комментарии можно)");
-          items.push("ЛС заблокированы на 1 день (отправка и чтение сообщений отправителя ограничены)");
-        } else if (s.type === "ban_notice") {
-          items.push(`Публикация контента запрещена до конца срока (до ${untilStr})`);
-          items.push("Комментарии заблокированы на 7 дней");
-          items.push("ЛС заблокированы на 14 дней");
-        }
-
-        sanctionRestrictionsList.innerHTML = items.map((txt) => `<li>${txt}</li>`).join("");
-      } else {
-        sanctionBanner.classList.remove("visible", "danger");
-        sanctionTitle.textContent = "";
-        sanctionReasonText.textContent = "";
-        sanctionRestrictionsList.innerHTML = "";
-      }
-    }
-
-    function renderProfileUI({ firstName, lastName, photo, hasPassword, role }) {
-      const nick = firstName || "Пользователь";
-      nicknameText.textContent = nick;
-      lastNameText.textContent = lastName || "";
-      userHasPassword = Boolean(hasPassword);
-      passwordSectionTitle.textContent = userHasPassword ? "Изменить пароль" : "Установить пароль";
-      renderRoleBadge(role);
-
-      if (photo) {
-        avatarImg.src = photo;
-        avatarImg.style.display = "block";
-        avatarFallback.style.display = "none";
-      } else {
-        avatarImg.style.display = "none";
-        avatarFallback.style.display = "flex";
-        avatarFallback.textContent = nick.charAt(0).toUpperCase() || "S";
-      }
-    }
-
-    try {
-      const cached = JSON.parse(sessionStorage.getItem("sovva_profile_cache") || "null");
-      if (cached) renderProfileUI(cached);
-    } catch (_) {}
-
-    function resetSheetPosition() {
-      sheet.classList.remove("dragging");
-      sheet.style.transform = "translateY(0px)";
-      sheetBackdrop.style.backgroundColor = "";
-    }
-
-    function openSheet() {
-      resetSheetPosition();
-      sheetBackdrop.classList.add("open");
-    }
-
-    function closeSheet() {
-      sheet.classList.remove("dragging");
-      sheet.style.transform = "translateY(100%)";
-      sheetBackdrop.style.backgroundColor = "transparent";
-      setTimeout(() => {
-        sheetBackdrop.classList.remove("open");
-        resetSheetPosition();
-      }, 200);
-    }
-
-    let startY = 0;
-    let currentDeltaY = 0;
-    let isDragging = false;
-
-    sheet.addEventListener("touchstart", (e) => {
-      if (e.target.closest("button, input")) return;
-      startY = e.touches[0].clientY;
-      currentDeltaY = 0;
-      isDragging = true;
-      sheet.classList.add("dragging");
-    }, { passive: true });
-
-    sheet.addEventListener("touchmove", (e) => {
-      if (!isDragging) return;
-      const dy = e.touches[0].clientY - startY;
-      currentDeltaY = dy > 0 ? dy : 0;
-      sheet.style.transform = `translateY(${currentDeltaY}px)`;
-      const fade = Math.max(0, 1 - currentDeltaY / 260);
-      sheetBackdrop.style.backgroundColor = `rgba(0, 0, 0, ${(0.5 * fade).toFixed(2)})`;
-    }, { passive: true });
-
-    sheet.addEventListener("touchend", () => {
-      if (!isDragging) return;
-      isDragging = false;
-      sheet.classList.remove("dragging");
-      if (currentDeltaY > 90) {
-        closeSheet();
-      } else {
-        resetSheetPosition();
-      }
-    });
-
-        function detectDeviceLabel() {
-      const ua = navigator.userAgent || "";
-      const savedPart = localStorage.getItem("sovva_device_part") || "";
-      const partMatch = savedPart.trim().toUpperCase() ||
-        (ua.match(/\b(25028RN03A|M[A-Z0-9]{4,7}\/[A-Z]{1,2})\b/i)?.[1]?.toUpperCase() || "");
-
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-      const isAndroid = /Android/i.test(ua);
-      const osName = isIOS ? "iOS" : isAndroid ? "Android" : "Web/Desktop";
-
-      if (partMatch) {
-        const modelName = PART_MODELS[partMatch] || (isIOS ? `iPhone (${partMatch})` : `Android (${partMatch})`);
-        return `${osName} (${partMatch} — ${modelName})`;
-      }
-      return `${osName} (${ua.slice(0, 60) || "Устройство"})`;
-    }
-
-    async function fetchNetworkInfo() {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 1500);
+    testAlertBtn.addEventListener("click", () => {
       try {
-        const res = await fetch("https://ipwho.is/", { cache: "no-store", signal: controller.signal });
-        const data = await res.json();
-        clearTimeout(timer);
-        if (data && data.success !== false) {
-          return {
-            ip: data.ip || "Не определён",
-            region: [data.city, data.region, data.country].filter(Boolean).join(", ") || "Не определён"
-          };
-        }
-      } catch (_) {
-        clearTimeout(timer);
+        localStorage.removeItem("sovva_entrance_dismissed");
+      } catch (_) {}
+      if (window.SovvaEntranceWarning) {
+        window.SovvaEntranceWarning.trigger(Date.now());
       }
-      return { ip: "Не определён", region: "Не определён" };
-    }
-
-    async function registerCurrentSession(uid) {
-      const deviceLabel = detectDeviceLabel();
-      await set(ref(db, `sessions/${uid}/${sessionId}`), {
-        sessionId,
-        device: deviceLabel,
-        ip: "Определяется...",
-        region: "Определяется...",
-        updatedAt: serverTimestamp()
-      });
-      await update(ref(db, `users/${uid}`), {
-        activeSessionId: sessionId
-      });
-
-      sessionReady = true;
-
-      fetchNetworkInfo().then((net) => {
-        update(ref(db, `sessions/${uid}/${sessionId}`), {
-          ip: net.ip,
-          region: net.region,
-          updatedAt: serverTimestamp()
-        }).catch(() => {});
-      });
-    }
-
-    function openSecuritySheet(remoteSession) {
-      foreignSessionId = remoteSession?.sessionId || null;
-      sheetTitle.textContent = "В ваш аккаунт вошло подозрительное устройство";
-      sheetTitle.classList.remove("ok");
-      suspiciousDetailsList.style.display = "flex";
-      detailDeviceLine.textContent = `Android/iOS: ${remoteSession?.device || "Неизвестное устройство"}`;
-      detailIpLine.textContent = `IP: ${remoteSession?.ip || "Не определён"}`;
-      detailRegionLine.textContent = `Регион: ${remoteSession?.region || "Не определён"}`;
-
-      sheetWarningText.textContent = "Если это были не вы, немедленно завершите сеанс";
-      alertActions.style.display = "flex";
-      postTerminateActions.style.display = "none";
-      openSheet();
-    }
-
-    function showSessionTerminatedState() {
-      sheetTitle.textContent = "Сеанс устройства этого аккаунта успешно завершен";
-      sheetTitle.classList.add("ok");
-      suspiciousDetailsList.style.display = "none";
-      sheetWarningText.textContent = userHasPassword
-        ? "Для вашей безопасности аккаунта, рекомендуем сменить пароль"
-        : "Для вашей безопасности аккаунта, рекомендуем поставить пароль";
-      passwordActionBtn.textContent = userHasPassword ? "Сменить пароль" : "Поставить пароль";
-      alertActions.style.display = "none";
-      postTerminateActions.style.display = "flex";
-      openSheet();
-    }
-
-    endSuspiciousSessionBtn.addEventListener("click", async () => {
-      if (!currentUser) return;
-      if (foreignSessionId) {
-        await remove(ref(db, `sessions/${currentUser.uid}/${foreignSessionId}`)).catch(() => {});
-      }
-      await update(ref(db, `users/${currentUser.uid}`), {
-        activeSessionId: sessionId
-      }).catch(() => {});
-      showSessionTerminatedState();
     });
 
-    passwordActionBtn.addEventListener("click", () => {
-      closeSheet();
-      newPasswordInput.focus();
-      newPasswordInput.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
-    okSheetBtn.addEventListener("click", closeSheet);
-
-    async function hashPassword(pw) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(pw);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      sessionReady = false;
-      if (unsubActiveSession) unsubActiveSession();
-      if (unsubSessions) unsubSessions();
-      if (unsubProfile) unsubProfile();
-
-      if (!user) {
-        sessionStorage.removeItem("sovva_profile_cache");
-        window.location.replace("./index.html");
-        return;
-      }
-      currentUser = user;
-
-      const expectedRole = resolveRoleByEmail(user.email);
-
-      renderProfileUI({
-        firstName: user.displayName || "Пользователь",
-        lastName: "",
-        photo: user.photoURL || "",
-        hasPassword: false,
-        role: expectedRole
-      });
-
-      const snap = await get(ref(db, "users/" + user.uid));
-      const profile = snap.exists() ? snap.val() : null;
-
-      if (!profile || profile.registrationCompleted !== true) {
-        window.location.replace("./auth.html");
-        return;
-      }
-
-      if (profile.role !== expectedRole) {
-        await update(ref(db, "users/" + user.uid), {
-          role: expectedRole,
-          email: user.email || ""
-        }).catch(() => {});
-        profile.role = expectedRole;
-      }
-
-      const syncProfileView = (p) => {
-        const uiData = {
-          firstName: p.firstName || user.displayName || "Пользователь",
-          lastName: p.lastName || "",
-          photo: p.photo || user.photoURL || "",
-          hasPassword: Boolean(p.hasPassword),
-          role: p.role || expectedRole
-        };
-        sessionStorage.setItem("sovva_profile_cache", JSON.stringify(uiData));
-        renderProfileUI(uiData);
-        renderSanctionBanner(p);
-      };
-
-      syncProfileView(profile);
-
-      // Живое отслеживание страйка, блокировки и разблокировки после апелляции
-      unsubProfile = onValue(ref(db, "users/" + user.uid), (liveSnap) => {
-        if (liveSnap.exists()) {
-          syncProfileView(liveSnap.val());
-        }
-      });
-
-      await registerCurrentSession(user.uid).catch(() => { sessionReady = true; });
-
-      unsubSessions = onValue(ref(db, `sessions/${user.uid}`), async (sSnap) => {
-        if (!sessionReady) return;
-        const latestSessionsMap = sSnap.exists() ? sSnap.val() : {};
-        const curActiveSnap = await get(ref(db, `users/${user.uid}/activeSessionId`));
-        const activeId = curActiveSnap.exists() ? curActiveSnap.val() : null;
-        if (activeId && activeId !== sessionId && !latestSessionsMap[sessionId]) {
-          await signOut(auth);
-          window.location.replace("./index.html");
-        }
-      });
-
-      unsubActiveSession = onValue(ref(db, `users/${user.uid}/activeSessionId`), async (aSnap) => {
-        if (!sessionReady) return;
-        const activeId = aSnap.exists() ? aSnap.val() : null;
-        if (!activeId || activeId === sessionId) return;
-
-        const sessSnap = await get(ref(db, `sessions/${user.uid}/${activeId}`));
-        const remoteInfo = sessSnap.exists() ? sessSnap.val() : { sessionId: activeId };
-        openSecuritySheet(remoteInfo);
-      });
-    });
-
-    savePasswordBtn.addEventListener("click", async () => {
-      statusOk.textContent = "";
-      statusErr.textContent = "";
-
-      const pw = newPasswordInput.value;
-      const pw2 = confirmNewPasswordInput.value;
-
-      if (!pw) {
-        statusErr.textContent = "Введите пароль.";
-        return;
-      }
-      if (pw !== pw2) {
-        statusErr.textContent = "Пароли не совпадают.";
-        return;
-      }
-
+    resetAlertBtn.addEventListener("click", () => {
       try {
-        const hash = await hashPassword(pw);
-        await update(ref(db, "users/" + currentUser.uid), {
-          hasPassword: true,
-          passwordHash: hash,
-          updatedAt: serverTimestamp()
-        });
-        userHasPassword = true;
-        newPasswordInput.value = "";
-        confirmNewPasswordInput.value = "";
-        passwordSectionTitle.textContent = "Изменить пароль";
-        statusOk.textContent = "Пароль сохранён в облаке.";
-      } catch (err) {
-        statusErr.textContent = "Ошибка: " + (err.code || err.message);
-      }
+        localStorage.removeItem("sovva_entrance_dismissed");
+        localStorage.removeItem("sovva_entrance_alert");
+        localStorage.removeItem("sovva_captcha_verified");
+      } catch (_) {}
+      sessionStatus.textContent = "Session status: flags reset. The warning will appear again after passing humantesting.html.";
     });
 
-    logoutBtn.addEventListener("click", async () => {
-      sessionStorage.removeItem("sovva_profile_cache");
-      if (currentUser) {
-        await remove(ref(db, `sessions/${currentUser.uid}/${sessionId}`)).catch(() => {});
-        await remove(ref(db, "online/" + currentUser.uid)).catch(() => {});
-      }
-      await signOut(auth);
-      window.location.replace("./index.html");
-    });
-
-    deleteAccountBtn.addEventListener("click", () => {
-      window.location.href = "./deleteaccount.html";
+    window.addEventListener("sovva:session-terminated", () => {
+      sessionStatus.textContent = "Session status: suspicious session ended by user.";
     });
   </script>
 </body>
