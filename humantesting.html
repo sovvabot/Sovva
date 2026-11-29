@@ -1,978 +1,309 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
-  <title>Sovva — Verification</title>
+  <title>Проверка капчи — Sovva</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif !important;
+    :root {
+      --bg: #0b0d12;
+      --card: #131720;
+      --card-2: #191f2b;
+      --border: #252c3d;
+      --text: #f1f5f9;
+      --muted: #8b95a7;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --ok: #22c55e;
+      --err: #ef4444;
     }
 
-    html, body, button, input, select, textarea, h1, h2, h3, p, div, span, a, label {
-      font-family: 'Inter', sans-serif !important;
+    * {
+      box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
       padding: 20px;
-      background: #ffffff;
-      color: #111827;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
 
     .card {
       width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .screen {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    .hero-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      border-radius: 12px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      min-height: 120px;
-      color: #111827;
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      margin: 0;
+      margin: 0 0 6px;
       font-size: 20px;
       font-weight: 700;
-      color: #111827;
-      line-height: 1.3;
     }
 
-    p {
-      margin: 0;
-      font-size: 14px;
-      color: #4b5563;
+    p.desc {
+      margin: 0 0 18px;
+      font-size: 13px;
       line-height: 1.5;
+      color: var(--muted);
     }
 
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    input[type="tel"] {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #111827;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input[type="tel"]:focus {
-      border-color: #0969da;
-    }
-
-    .err {
-      color: #dc2626;
-      font-size: 13px;
-      min-height: 18px;
-    }
-
-    .ok {
-      color: #16a34a;
-      font-size: 13px;
-      min-height: 18px;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      border: none;
-      background: #0969da;
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: #0550ae;
-    }
-
-    .btn-secondary {
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #111827;
-    }
-
-    .btn-secondary:hover {
-      background: #f9fafb;
-    }
-
-    .checkbox-box {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      cursor: pointer;
-      color: #111827;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .checkbox-box.active {
-      display: flex;
-    }
-
-    .sq {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid #0969da;
+    .captcha-box {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #16a34a;
-      background: #ffffff;
-    }
-
-    .draw-wrap {
-      display: none;
-      flex-direction: column;
+      justify-content: space-between;
       gap: 10px;
-      padding: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-    }
-
-    .draw-wrap.active {
-      display: flex;
-    }
-
-    .three-pics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pic-card {
-      padding: 8px;
-      border-radius: 10px;
-      border: 2px solid #d1d5db;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-size: 12px;
-      color: #374151;
-    }
-
-    .pic-card.selected {
-      border-color: #0969da;
-      background: #eff6ff;
-    }
-
-    .draw-task {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-    }
-
-    .draw-task.active {
-      display: flex;
-    }
-
-    .shape-switch {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .shape-btn {
-      padding: 8px 6px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #374151;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .shape-btn.active {
-      border-color: #0969da;
-      background: #eff6ff;
-      color: #0969da;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
 
     canvas {
-      width: 100%;
-      max-width: 340px;
-      height: 170px;
-      border-radius: 10px;
-      border: 1px dashed #9ca3af;
-      background: #ffffff;
-      touch-action: none;
-      margin: 0 auto;
+      display: block;
+      border-radius: 8px;
+      background: #0d1017;
     }
 
-    .profile-preview {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-    }
-
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #e5e7eb;
-      color: #111827;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 18px;
+    .refresh-btn {
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s, border-color 0.15s;
     }
 
-    .p-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
+    .refresh-btn:hover {
+      background: #1f2636;
+      border-color: #364158;
     }
 
-    .p-name {
-      font-weight: 700;
-      font-size: 15px;
-      color: #111827;
-    }
-
-    .p-email {
-      font-size: 13px;
-      color: #4b5563;
-      word-break: break-all;
-    }
-
-    .footer {
+    .input {
       width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      letter-spacing: 0.18em;
       text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.15s;
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .status {
+      min-height: 20px;
+      margin-top: 12px;
       font-size: 13px;
+      text-align: center;
+      color: var(--muted);
     }
 
-    .footer-links a {
-      color: #4b5563;
-      text-decoration: none;
+    .status.ok {
+      color: var(--ok);
+      font-weight: 500;
     }
 
-    .footer-links a:hover {
-      color: #111827;
-      text-decoration: underline;
-    }
-
-    .copyright {
-      font-size: 12px;
-      color: #6b7280;
+    .status.err {
+      color: var(--err);
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <!-- Screen 1: Phone check -->
-    <section id="stepPhoneScreen" class="screen active">
-      <div class="hero-box" aria-label="Phone check illustration">
-        <svg viewBox="0 0 220 130" width="190" height="112" aria-hidden="true">
-          <defs>
-            <linearGradient id="handsetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#65e619" />
-              <stop offset="40%" stop-color="#65e619" />
-              <stop offset="50%" stop-color="#3d6b24" />
-              <stop offset="60%" stop-color="#111827" />
-              <stop offset="100%" stop-color="#111827" />
-            </linearGradient>
-            <filter id="handsetMidBlur" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="2.2" />
-            </filter>
-          </defs>
+    <span class="badge">Sovva • Проверка</span>
+    <h1>Подтвердите, что вы человек</h1>
+    <p class="desc">Введите символы с картинки, чтобы продолжить регистрацию.</p>
 
-          <rect x="10" y="12" width="200" height="106" rx="8" fill="#ffffff" stroke="#111827" stroke-width="4.5" />
-          <path d="M94 24 L103 21 L112 24 L112 34 C112 40 107 44 103 46 C99 44 94 40 94 34 Z" fill="#eab308" />
-
-          <path
-            d="M46 34 C49 34 51 37 51 41 L51 47 C51 50 49 52 46 52 L42 52 C37 60 37 72 42 80 L46 80 C49 80 51 82 51 85 L51 91 C51 95 49 98 46 98 C33 98 26 82 26 66 C26 50 33 34 46 34 Z"
-            fill="url(#handsetGrad)"
-          />
-          <rect x="24" y="60" width="30" height="12" fill="url(#handsetGrad)" opacity="0.65" filter="url(#handsetMidBlur)" />
-
-          <circle cx="68" cy="68" r="4" fill="#111827" />
-          <circle cx="88" cy="66" r="4" fill="#111827" />
-          <circle cx="110" cy="65" r="4" fill="#111827" />
-          <circle cx="132" cy="64" r="4" fill="#111827" />
-          <circle cx="154" cy="63" r="4" fill="#111827" />
-          <circle cx="174" cy="62" r="4" fill="#111827" />
-
-          <path d="M92 86 L97 101 L136 76" fill="none" stroke="#84cc16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+    <form id="captchaForm" autocomplete="off">
+      <div class="captcha-box">
+        <canvas id="captchaCanvas" width="210" height="58" aria-label="Капча"></canvas>
+        <button type="button" class="refresh-btn" id="refreshBtn" title="Обновить капчу">↻</button>
       </div>
 
-      <h1>Confirm you are human</h1>
-      <p>
-        Enter your phone number to check it. If this number has been used too many times, you can retry or pass the captcha.
-      </p>
+      <input
+        type="text"
+        id="captchaInput"
+        class="input"
+        maxlength="6"
+        placeholder="КОД"
+        required
+      />
 
-      <div>
-        <label for="phoneInput">Phone number</label>
-        <input id="phoneInput" type="tel" placeholder="+7 999 123-45-67" autocomplete="tel" />
-      </div>
+      <button type="submit" class="submit-btn">Подтвердить</button>
+    </form>
 
-      <div id="phoneErr" class="err"></div>
-      <button id="verifyPhoneBtn" type="button" class="btn-primary">Verify</button>
-      <button id="openCaptchaBtn" type="button" class="btn-secondary">Take captcha</button>
-    </section>
-
-    <!-- Screen 2: Human/robot half-split & 3-picture check -->
-    <section id="captchaScreen" class="screen">
-      <div class="hero-box" aria-label="Human left, robot right illustration">
-        <svg viewBox="0 0 180 120" width="160" height="106" aria-hidden="true">
-          <defs>
-            <clipPath id="clipLeftHuman">
-              <rect x="0" y="0" width="90" height="120" />
-            </clipPath>
-            <clipPath id="clipRightRobot">
-              <rect x="90" y="0" width="90" height="120" />
-            </clipPath>
-          </defs>
-
-          <g clip-path="url(#clipLeftHuman)">
-            <circle cx="90" cy="36" r="18" fill="#111827" />
-            <path d="M56 106 C58 74, 72 60, 90 60 L90 106 Z" fill="#111827" />
-          </g>
-
-          <g clip-path="url(#clipRightRobot)">
-            <line x1="90" y1="10" x2="108" y2="10" stroke="#0969da" stroke-width="3" stroke-linecap="round" />
-            <circle cx="111" cy="10" r="3.5" fill="#0969da" />
-            <line x1="90" y1="10" x2="90" y2="18" stroke="#0969da" stroke-width="3" />
-            <rect x="72" y="18" width="36" height="34" rx="5" fill="#1f2937" stroke="#0969da" stroke-width="2.5" />
-            <rect x="93" y="29" width="9" height="7" rx="2" fill="#38bdf8" />
-            <path d="M90 60 C108 60, 122 74, 124 106 L90 106 Z" fill="#1f2937" stroke="#0969da" stroke-width="2" />
-          </g>
-
-          <line x1="90" y1="6" x2="90" y2="114" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4" />
-        </svg>
-      </div>
-
-      <h1>Confirm you are human</h1>
-      <p>
-        Confirm that you are a real person. This helps protect Sovva from bots and automated scripts.
-      </p>
-
-      <p id="captchaLoadingText" class="ok">Loading check...</p>
-
-      <div id="captchaCheckBox" class="checkbox-box" role="button" tabindex="0">
-        <div id="captchaSq" class="sq"></div>
-        <span>Confirm you are human</span>
-      </div>
-
-      <div id="drawWrap" class="draw-wrap">
-        <p>Select one of the 3 pictures below. Choosing a robot leads to the right-half drawing challenge.</p>
-
-        <div class="three-pics" role="group" aria-label="Choose picture">
-          <div class="pic-card" data-choice="human" tabindex="0">
-            <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
-              <circle cx="40" cy="24" r="12" fill="#111827" />
-              <path d="M18 68 C20 46, 29 38, 40 38 C51 38, 60 46, 62 68 Z" fill="#111827" />
-            </svg>
-            <span>Human</span>
-          </div>
-
-          <div class="pic-card" data-choice="bot1" tabindex="0">
-            <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
-              <line x1="40" y1="6" x2="40" y2="16" stroke="#374151" stroke-width="3" />
-              <circle cx="40" cy="6" r="3" fill="#dc2626" />
-              <rect x="22" y="16" width="36" height="28" rx="6" fill="#374151" />
-              <circle cx="33" cy="30" r="4" fill="#f87171" />
-              <circle cx="47" cy="30" r="4" fill="#f87171" />
-              <rect x="26" y="48" width="28" height="20" rx="4" fill="#4b5563" />
-            </svg>
-            <span>Robot 1</span>
-          </div>
-
-          <div class="pic-card" data-choice="bot2" tabindex="0">
-            <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
-              <polygon points="40,12 62,26 54,54 26,54 18,26" fill="none" stroke="#374151" stroke-width="3" />
-              <rect x="28" y="28" width="24" height="14" rx="3" fill="#4b5563" />
-              <line x1="33" y1="35" x2="47" y2="35" stroke="#fbbf24" stroke-width="3" />
-            </svg>
-            <span>Robot 2</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="drawTaskBox" class="draw-task">
-        <p id="drawTaskDesc">
-          Left half is drawn and right half is empty. Draw the right half (at least 75% match required).
-        </p>
-
-        <div class="shape-switch" role="group" aria-label="Choose one of 3 drawings">
-          <button type="button" class="shape-btn active" data-shape="0">Drawing 1</button>
-          <button type="button" class="shape-btn" data-shape="1">Drawing 2</button>
-          <button type="button" class="shape-btn" data-shape="2">Drawing 3</button>
-        </div>
-
-        <canvas id="drawCanvas" width="320" height="170"></canvas>
-        <div id="captchaErr" class="err"></div>
-        <button id="clearDrawBtn" type="button" class="btn-secondary">Clear</button>
-        <button id="checkDrawBtn" type="button" class="btn-primary">Check</button>
-      </div>
-
-      <button id="backFromCaptchaBtn" type="button" class="btn-secondary">Back</button>
-    </section>
-
-    <!-- Screen 3: Confirm data before entering Sovva -->
-    <section id="confirmDataScreen" class="screen">
-      <h1>Confirm your details and format</h1>
-      <p>Review your details before continuing to Sovva.</p>
-
-      <div class="profile-preview">
-        <div id="avatarBox" class="avatar">S</div>
-        <div class="p-meta">
-          <div id="previewName" class="p-name">—</div>
-          <div id="previewEmail" class="p-email">—</div>
-        </div>
-      </div>
-
-      <div id="saveErr" class="err"></div>
-      <button id="continueToSovvaBtn" type="button" class="btn-primary">Continue</button>
-    </section>
+    <div class="status" id="statusText"></div>
   </main>
 
-  <footer class="footer">
-    <nav class="footer-links" aria-label="Footer links">
-      <a href="./support.html">Support</a>
-      <a href="./terms.html">Terms</a>
-      <a href="./privacy.html">Privacy</a>
-    </nav>
-    <div class="copyright">© 2026 Sovva, All rights reserved</div>
-  </footer>
+  <script>
+    const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const LENGTH = 5;
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getDatabase, ref, get, runTransaction, set } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    const canvas = document.getElementById("captchaCanvas");
+    const ctx = canvas.getContext("2d");
+    const input = document.getElementById("captchaInput");
+    const form = document.getElementById("captchaForm");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const statusText = document.getElementById("statusText");
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCzok_zQsToh-OzGUBCK4Omx8IELOU9CC4",
-      authDomain: "sovva-e2c64.firebaseapp.com",
-      databaseURL: "https://sovva-e2c64-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "sovva-e2c64",
-      storageBucket: "sovva-e2c64.firebasestorage.app",
-      messagingSenderId: "71366651741",
-      appId: "1:71366651741:web:7d26107a41f0291f1f82b4"
-    };
+    let currentCode = "";
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-
-    const DRAFT_KEY = "sovva_reg_draft";
-    const PHONE_USAGE_LIMIT = 3;
-    let currentUser = null;
-    let draft = {};
-    try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "{}"); } catch {}
-
-    if (!draft.firstName) {
-      window.location.replace("./name.html");
-    }
-
-    const stepPhoneScreen = document.getElementById("stepPhoneScreen");
-    const captchaScreen = document.getElementById("captchaScreen");
-    const confirmDataScreen = document.getElementById("confirmDataScreen");
-
-    const phoneInput = document.getElementById("phoneInput");
-    const phoneErr = document.getElementById("phoneErr");
-    const verifyPhoneBtn = document.getElementById("verifyPhoneBtn");
-    const openCaptchaBtn = document.getElementById("openCaptchaBtn");
-
-    const captchaLoadingText = document.getElementById("captchaLoadingText");
-    const captchaCheckBox = document.getElementById("captchaCheckBox");
-    const captchaSq = document.getElementById("captchaSq");
-    const drawWrap = document.getElementById("drawWrap");
-    const picCards = Array.from(document.querySelectorAll(".pic-card"));
-
-    const drawTaskBox = document.getElementById("drawTaskBox");
-    const drawTaskDesc = document.getElementById("drawTaskDesc");
-    const shapeBtns = Array.from(document.querySelectorAll(".shape-btn"));
-    const drawCanvas = document.getElementById("drawCanvas");
-    const ctx = drawCanvas.getContext("2d");
-    const captchaErr = document.getElementById("captchaErr");
-    const clearDrawBtn = document.getElementById("clearDrawBtn");
-    const checkDrawBtn = document.getElementById("checkDrawBtn");
-    const backFromCaptchaBtn = document.getElementById("backFromCaptchaBtn");
-
-    const avatarBox = document.getElementById("avatarBox");
-    const previewName = document.getElementById("previewName");
-    const previewEmail = document.getElementById("previewEmail");
-    const saveErr = document.getElementById("saveErr");
-    const continueToSovvaBtn = document.getElementById("continueToSovvaBtn");
-
-    function showScreen(target) {
-      [stepPhoneScreen, captchaScreen, confirmDataScreen].forEach((el) => el.classList.remove("active"));
-      target.classList.add("active");
-    }
-
-    function showConfirmDataScreen() {
-      const fullName = [draft.firstName || "", draft.lastName || ""].filter(Boolean).join(" ") || "User";
-      previewName.textContent = fullName;
-      previewEmail.textContent = currentUser?.email || "—";
-
-      if (currentUser?.photoURL) {
-        avatarBox.innerHTML = `<img src="${currentUser.photoURL}" alt="Avatar" style="width:52px;height:52px;border-radius:50%;object-fit:cover;" />`;
-      } else {
-        avatarBox.textContent = fullName.charAt(0).toUpperCase() || "S";
+    function randomCode(len = LENGTH) {
+      let out = "";
+      for (let i = 0; i < len; i++) {
+        out += CHARS[Math.floor(Math.random() * CHARS.length)];
       }
-      showScreen(confirmDataScreen);
+      return out;
     }
 
-    (async () => {
-      await auth.authStateReady();
-      if (!auth.currentUser) {
-        window.location.replace("./index.html");
-        return;
+    function drawCaptcha() {
+      currentCode = randomCode();
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#0d1017";
+      ctx.fillRect(0, 0, w, h);
+
+      // Лёгкий шум из линий и точек
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = `rgba(129, 140, 248, ${0.14 + Math.random() * 0.2})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * w, Math.random() * h);
+        ctx.lineTo(Math.random() * w, Math.random() * h);
+        ctx.stroke();
       }
-      currentUser = auth.currentUser;
-    })();
 
-    function normalizePhoneKey(raw) {
-      return raw.replace(/\D/g, "");
+      for (let i = 0; i < 35; i++) {
+        ctx.fillStyle = `rgba(148, 163, 184, ${0.15 + Math.random() * 0.25})`;
+        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+      }
+
+      // Символы капчи
+      const step = w / (currentCode.length + 1);
+      for (let i = 0; i < currentCode.length; i++) {
+        const ch = currentCode[i];
+        const x = step * (i + 1);
+        const y = h * 0.58 + (Math.random() - 0.5) * 8;
+        const angle = (Math.random() - 0.5) * 0.36;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.font = "700 24px Inter, sans-serif";
+        ctx.fillStyle = i % 2 === 0 ? "#f8fafc" : "#c7d2fe";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      }
     }
 
-    async function checkAndIncrementPhoneUsage(digits) {
-      const localKey = `sovva_phone_cnt_${digits}`;
-      const localPrev = Number(localStorage.getItem(localKey) || "0");
+    function setStatus(msg, type = "") {
+      statusText.textContent = msg;
+      statusText.className = "status" + (type ? " " + type : "");
+    }
 
-      if (currentUser) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userValue = input.value.trim().toUpperCase();
+
+      if (userValue === currentCode) {
+        const payload = {
+          type: "SOVVA_CAPTCHA_PASSED",
+          verified: true,
+          timestamp: Date.now()
+        };
+
         try {
-          const phoneRef = ref(db, `phoneChecks/${digits}/count`);
-          const tx = await runTransaction(phoneRef, (curr) => Number(curr || 0) + 1);
-          const count = Number(tx.snapshot.val() || 1);
-          localStorage.setItem(localKey, String(Math.max(count, localPrev + 1)));
-          return count;
-        } catch {
-          // Fallback to local counter if rules do not allow phoneChecks
+          localStorage.setItem("sovva_captcha_verified", "true");
+        } catch (_) {}
+
+        window.dispatchEvent(new CustomEvent("sovva:captcha-passed", { detail: payload }));
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(payload, "*");
         }
-      }
 
-      const nextLocal = localPrev + 1;
-      localStorage.setItem(localKey, String(nextLocal));
-      return nextLocal;
-    }
-
-    verifyPhoneBtn.addEventListener("click", async () => {
-      const raw = phoneInput.value.trim();
-      const digits = normalizePhoneKey(raw);
-      if (digits.length < 7 || digits.length > 15) {
-        phoneErr.textContent = "Enter a valid phone number (7 to 15 digits).";
-        return;
-      }
-
-      verifyPhoneBtn.disabled = true;
-      phoneErr.textContent = "";
-
-      
-          try {
-      const usageCount = await checkAndIncrementPhoneUsage(digits);
-      if (usageCount >= PHONE_USAGE_LIMIT) {
-        phoneErr.textContent = "Этот номер использовался много,Повторите попытку или пройдите капчу";
-        verifyPhoneBtn.disabled = false;
-        return;
-      }
-
-      draft.verifiedBy = "phone";
-      draft.phone = raw;
-      draft.phoneUsageCount = usageCount;
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-      showConfirmDataScreen();
-    } catch (e) {
-      phoneErr.textContent = e?.message || "Phone check error. Try again or take captcha.";
-    } finally {
-      verifyPhoneBtn.disabled = false;
-    }
-  });
-
-  // 3 symmetric shapes: left half shown (#0969da), right half must be drawn (#16a34a)
-  const shapes = [
-    {
-      name: "Drawing 1",
-      drawLeft(c) {
-        c.beginPath();
-        c.moveTo(160, 26);
-        c.bezierCurveTo(100, 22, 70, 58, 88, 98);
-        c.quadraticCurveTo(118, 134, 160, 148);
-        c.stroke();
-      },
-      drawRightTarget(c) {
-        c.beginPath();
-        c.moveTo(160, 26);
-        c.bezierCurveTo(220, 22, 250, 58, 232, 98);
-        c.quadraticCurveTo(202, 134, 160, 148);
-        c.stroke();
-      }
-    },
-    {
-      name: "Drawing 2",
-      drawLeft(c) {
-        c.beginPath();
-        c.moveTo(160, 32);
-        c.lineTo(84, 86);
-        c.lineTo(160, 142);
-        c.stroke();
-      },
-      drawRightTarget(c) {
-        c.beginPath();
-        c.moveTo(160, 32);
-        c.lineTo(236, 86);
-        c.lineTo(160, 142);
-        c.stroke();
-      }
-    },
-    {
-      name: "Drawing 3",
-      drawLeft(c) {
-        c.beginPath();
-        c.moveTo(160, 28);
-        c.lineTo(86, 28);
-        c.lineTo(86, 142);
-        c.lineTo(160, 142);
-        c.stroke();
-      },
-      drawRightTarget(c) {
-        c.beginPath();
-        c.moveTo(160, 28);
-        c.lineTo(234, 28);
-        c.lineTo(234, 142);
-        c.lineTo(160, 142);
-        c.stroke();
-      }
-    }
-  ];
-
-  let activeShapeIdx = 0;
-  let targetRightMask = null;
-  let drawing = false;
-
-  function buildTargetRightMask(shapeIdx) {
-    const off = document.createElement("canvas");
-    off.width = drawCanvas.width;
-    off.height = drawCanvas.height;
-    const octx = off.getContext("2d");
-    octx.strokeStyle = "#000000";
-    octx.lineWidth = 11;
-    octx.lineCap = "round";
-    octx.lineJoin = "round";
-    shapes[shapeIdx].drawRightTarget(octx);
-
-    const data = octx.getImageData(160, 0, off.width - 160, off.height).data;
-    const mask = new Uint8Array((off.width - 160) * off.height);
-    for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-      if (data[i + 3] > 100) mask[p] = 1;
-    }
-    return mask;
-  }
-
-  function resetDrawCanvas(shapeIdx = activeShapeIdx) {
-    activeShapeIdx = shapeIdx;
-    shapeBtns.forEach((btn, idx) => btn.classList.toggle("active", idx === activeShapeIdx));
-    drawTaskDesc.textContent = `${shapes[activeShapeIdx].name}: left side is shown, right side is empty. Draw the right side (75%+ match).`;
-
-    ctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-
-    ctx.save();
-    ctx.strokeStyle = "#9ca3af";
-    ctx.setLineDash([5, 5]);
-    ctx.beginPath();
-    ctx.moveTo(160, 10);
-    ctx.lineTo(160, drawCanvas.height - 10);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    ctx.strokeStyle = "#0969da";
-    ctx.lineWidth = 6;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    shapes[activeShapeIdx].drawLeft(ctx);
-    ctx.restore();
-
-    targetRightMask = buildTargetRightMask(activeShapeIdx);
-  }
-
-  function getCanvasPoint(e) {
-    const rect = drawCanvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    const scaleX = drawCanvas.width / rect.width;
-    const scaleY = drawCanvas.height / rect.height;
-    return {
-      x: (clientX - rect.left) * scaleX,
-      y: (clientY - rect.top) * scaleY
-    };
-  }
-
-  drawCanvas.addEventListener("pointerdown", (e) => {
-    drawing = true;
-    const pt = getCanvasPoint(e);
-    ctx.strokeStyle = "#16a34a";
-    ctx.lineWidth = 6;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(pt.x, pt.y);
-  });
-
-  drawCanvas.addEventListener("pointermove", (e) => {
-    if (!drawing) return;
-    const pt = getCanvasPoint(e);
-    ctx.lineTo(pt.x, pt.y);
-    ctx.stroke();
-  });
-
-  window.addEventListener("pointerup", () => {
-    drawing = false;
-  });
-
-  openCaptchaBtn.addEventListener("click", () => {
-    showScreen(captchaScreen);
-    captchaCheckBox.classList.remove("active");
-    drawWrap.classList.remove("active");
-    drawTaskBox.classList.remove("active");
-    captchaSq.textContent = "";
-    captchaErr.textContent = "";
-    picCards.forEach((c) => c.classList.remove("selected"));
-    captchaLoadingText.textContent = "Loading check...";
-    setTimeout(() => {
-      captchaLoadingText.textContent = "Check ready:";
-      captchaCheckBox.classList.add("active");
-    }, 650);
-  });
-
-  captchaCheckBox.addEventListener("click", () => {
-    captchaSq.textContent = "✓";
-    drawWrap.classList.add("active");
-    drawTaskBox.classList.remove("active");
-  });
-
-  picCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      picCards.forEach((c) => c.classList.remove("selected"));
-      card.classList.add("selected");
-      const choice = card.dataset.choice;
-      captchaErr.textContent = "";
-
-      if (choice === "bot1" || choice === "bot2") {
-        drawTaskBox.classList.add("active");
-        resetDrawCanvas(0);
+        setStatus("Проверка пройдена!", "ok");
       } else {
-        drawTaskBox.classList.remove("active");
-        draft.verifiedBy = "captcha_human_choice";
-        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-        showConfirmDataScreen();
+        setStatus("Неверный код. Попробуйте ещё раз.", "err");
+        input.value = "";
+        drawCaptcha();
+        input.focus();
       }
     });
-  });
 
-  shapeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.shape);
-      captchaErr.textContent = "";
-      resetDrawCanvas(idx);
+    refreshBtn.addEventListener("click", () => {
+      input.value = "";
+      setStatus("");
+      drawCaptcha();
+      input.focus();
     });
-  });
 
-  clearDrawBtn.addEventListener("click", () => {
-    captchaErr.textContent = "";
-    resetDrawCanvas(activeShapeIdx);
-  });
-
-  checkDrawBtn.addEventListener("click", () => {
-    if (!targetRightMask) return;
-    const w = drawCanvas.width - 160;
-    const h = drawCanvas.height;
-    const img = ctx.getImageData(160, 0, w, h).data;
-
-    let targetCount = 0;
-    let hitCount = 0;
-    let extraCount = 0;
-
-    const userPixels = new Uint8Array(w * h);
-    for (let i = 0, p = 0; i < img.length; i += 4, p++) {
-      if (img[i + 3] > 100 && img[i + 1] > 120 && img[i] < 100) {
-        userPixels[p] = 1;
-      }
-    }
-
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const idx = y * w + x;
-        if (targetRightMask[idx]) {
-          targetCount++;
-          let nearUser = false;
-          for (let dy = -10; dy <= 10 && !nearUser; dy++) {
-            for (let dx = -10; dx <= 10; dx++) {
-              const nx = x + dx;
-              const ny = y + dy;
-              if (nx >= 0 && nx < w && ny >= 0 && ny < h && userPixels[ny * w + nx]) {
-                nearUser = true;
-                break;
-              }
-            }
-          }
-          if (nearUser) hitCount++;
-        } else if (userPixels[idx]) {
-          let nearTarget = false;
-          for (let dy = -14; dy <= 14 && !nearTarget; dy++) {
-            for (let dx = -14; dx <= 14; dx++) {
-              const nx = x + dx;
-              const ny = y + dy;
-              if (nx >= 0 && nx < w && ny >= 0 && ny < h && targetRightMask[ny * w + nx]) {
-                nearTarget = true;
-                break;
-              }
-            }
-          }
-          if (!nearTarget) extraCount++;
-        }
-      }
-    }
-
-    const rawMatch = targetCount ? (hitCount / targetCount) * 100 : 0;
-    const penalty = targetCount ? Math.min(35, (extraCount / targetCount) * 30) : 0;
-    const score = Math.max(0, rawMatch - penalty);
-
-    if (score >= 75) {
-      captchaErr.textContent = "";
-      draft.verifiedBy = "captcha_draw";
-      draft.captchaShape = shapes[activeShapeIdx].name;
-      draft.captchaScore = Math.round(score);
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-      showConfirmDataScreen();
-    } else {
-      const nextShapeIdx = (activeShapeIdx + 1) % shapes.length;
-      resetDrawCanvas(nextShapeIdx);
-      captchaErr.textContent = `Match ${Math.round(score)}% (< 75%). Drawing switched to ${shapes[nextShapeIdx].name}.`;
-    }
-  });
-
-  backFromCaptchaBtn.addEventListener("click", () => {
-    showScreen(stepPhoneScreen);
-  });
-
-  continueToSovvaBtn.addEventListener("click", async () => {
-    if (!currentUser) {
-      window.location.replace("./index.html");
-      return;
-    }
-    saveErr.textContent = "";
-    try {
-      const snap = await get(ref(db, `users/${currentUser.uid}`));
-      const prev = snap.exists() ? snap.val() : null;
-      const wasCompleted = Boolean(prev?.registrationCompleted);
-      const sessionId = sessionStorage.getItem("sovva_session_id") || ("sess_" + Date.now());
-      sessionStorage.setItem("sovva_session_id", sessionId);
-
-      const displayName = [draft.firstName, draft.lastName].filter(Boolean).join(" ");
-      await set(ref(db, `users/${currentUser.uid}`), {
-        uid: currentUser.uid,
-        email: currentUser.email || prev?.email || "",
-        firstName: draft.firstName,
-        lastName: draft.lastName || "",
-        displayName,
-        birthDate: draft.birthDate || "",
-        gender: draft.gender || "none",
-        passwordHash: draft.passwordHash || "",
-        passwordSkipped: Boolean(draft.passwordSkipped),
-        phone: draft.phone || "",
-        humanVerifiedBy: draft.verifiedBy || "manual",
-        registrationCompleted: true,
-        activeSessionId: sessionId,
-        role: prev?.role || "user",
-        createdAt: prev?.createdAt || Date.now(),
-        updatedAt: Date.now()
-      });
-
-      if (!wasCompleted) {
-        await runTransaction(ref(db, "meta/usersCount"), (curr) => Number(curr || 0) + 1);
-      }
-
-      sessionStorage.removeItem(DRAFT_KEY);
-      window.location.replace("./sovva.html");
-    } catch (e) {
-      saveErr.textContent = e?.message || "Failed to save profile.";
-    }
-  });
-</script>
+    drawCaptcha();
+  </script>
 </body>
 </html>
